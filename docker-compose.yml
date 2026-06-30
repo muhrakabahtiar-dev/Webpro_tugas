@@ -1,0 +1,49 @@
+version: '3'
+services:
+  web:
+    image: webdevops/php-apache:8.0
+    container_name: web_dash
+    ports:
+      - "8080:80"
+    volumes:
+      - /opt/lampp/htdocs:/app
+    environment:
+      - WEB_DOCUMENT_ROOT=/app
+    networks:
+      - project_net
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mysql:5.7
+    container_name: web_dash_db
+    environment:
+      MYSQL_DATABASE: db_web
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes" # <-- Mengizinkan password kosong
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - project_net
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: project_baru_pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db # <-- Mengarah ke nama service database di atas
+      PMA_ARBITRARY: 1
+    networks:
+      - project_net
+    restart: unless-stopped
+
+networks:
+  project_net:
+    driver: bridge
+
+volumes:
+  db_data:

@@ -1,0 +1,132 @@
+/* =========================================
+   🎨 1. DESIGN TOKENS (VARIABEL GLOBAL)
+   ========================================= */
+:root {
+	/* Warna */
+	--color-bg: #ffffff;
+	--color-text: #000000;
+	--color-accent: #ff6600;
+	--color-border: #020102;
+
+	/* Tipografi */
+	--font-mono: "JetBrains Mono", monospace;
+	--font-sans: "Inter", sans-serif; /* Untuk teks paragraf */
+
+	/* Layout & Spasi */
+	--border-width: 2px;
+	--nav-height: 80px;
+}
+
+/* =========================================
+   🛠️ 2. BASE / RESET DASAR
+   ========================================= */
+/* WAJIB: Agar padding tidak menambah lebar elemen */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* Brutalism: Tidak ada sudut melengkung */
+* {
+	border-radius: 0;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-sans);
+	color: var(--color-text);
+	background-color: var(--color-bg);
+	line-height: 1.6; /* Keterbacaan paragraf */
+}
+
+/* =========================================
+   🧭 3. KOMPONEN: NAVBAR
+   ========================================= */
+.navbar {
+	border-bottom: var(--border-width) solid var(--color-border);
+	min-height: var(--nav-height);
+	background-color: var(--color-bg);
+}
+
+.nav-link {
+	font-family: var(--font-mono);
+	color: var(
+		--color-text
+	) !important; /* !important hanya karena Bootstrap override */
+	text-transform: uppercase;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+	padding: 0.5rem 1rem;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease;
+}
+
+.nav-link:hover {
+	background-color: var(--color-accent);
+	color: var(--color-text) !important;
+}
+
+/* =========================================
+   🖥️ 4. KOMPONEN: HERO SECTION
+   ========================================= */
+.hero-main {
+	height: 100vh;
+	background-color: var(--color-bg);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden; /* Cegah scroll horizontal */
+}
+
+.hero-text {
+	font-family: var(--font-mono);
+	/* clamp(min, preferred, max) → Responsif tanpa media query rumit */
+	font-size: clamp(3rem, 12vw, 10rem);
+	font-weight: 900;
+	text-transform: uppercase;
+	color: transparent;
+	-webkit-text-stroke: 2px var(--color-border);
+	text-stroke: 2px var(--color-border);
+	line-height: 1;
+	margin: 0;
+}
+
+/* =========================================
+   📦 5. KOMPONEN: CARD (BRUTALISM)
+   ========================================= */
+.card-noir {
+	background-color: #0a0a0a;
+	border: var(--border-width) solid var(--color-border);
+	padding: 1.5rem;
+	transition:
+		border-color 0.2s ease,
+		transform 0.2s ease;
+}
+
+.card-noir:hover {
+	border-color: var(--color-accent);
+	transform: translateY(-4px); /* Efek angkat halus */
+}
+
+/* =========================================
+   📱 6. RESPONSIVE (DESKTOP ≥ 992px)
+   ========================================= */
+@media (min-width: 992px) {
+	.navbar-collapse {
+		display: flex !important;
+		justify-content: center;
+	}
+
+	/* Teknik flex: Logo & placeholder dorong menu ke tengah */
+	.navbar-brand {
+		flex: 1;
+	}
+
+	.nav-placeholder {
+		flex: 1;
+		display: flex;
+		justify-content: flex-end;
+	}
+}

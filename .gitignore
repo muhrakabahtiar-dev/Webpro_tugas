@@ -1,0 +1,5 @@
+application/cache/*
+application/logs/*
+assets/upload/*
+vendor/
+.DS_Store
